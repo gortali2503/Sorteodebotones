@@ -1,30 +1,47 @@
-* Configuración básica y tipografía */ body {
+/* Configuración básica con el fondo pirata */
+body {
     margin: 0;
     padding: 0;
     font-family: 'Inter', sans-serif;
-    background-color: #f4f7f6;
+
+    /* Imagen de fondo de barcos piratas en el mar */
+    background-image: url('https://images.unsplash.com/photo-1534447677768-be436bb09401?q=80&w=1920&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    /* Mantiene el fondo fijo al mover la pantalla */
+
     display: flex;
     justify-content: center;
     align-items: center;
     min-height: 100vh;
 }
 
+/* El contenedor ahora es sutilmente transparente para que se vea el fondo */
 .container {
     text-align: center;
-    background: white;
-    padding: 2.5rem;
-    border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    background: rgba(255, 255, 255, 0.85);
+    /* Blanco con 85% de opacidad */
+    padding: 3rem 2.5rem;
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(4px);
+    /* Suaviza los barcos justo detrás del cuadro */
+    max-width: 400px;
+    width: 90%;
 }
 
 h1 {
-    color: #333;
-    margin-bottom: 2rem;
+    color: #1a202c;
+    margin-bottom: 2.5rem;
+    font-size: 2.2rem;
+    text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8);
 }
 
 h2 {
-    font-size: 1.8rem;
-    margin-bottom: 1.5rem;
+    font-size: 2rem;
+    margin-bottom: 2rem;
 }
 
 /* Contenedor de botones */
@@ -34,20 +51,26 @@ h2 {
     justify-content: center;
 }
 
-/* Estilos de botones generales */
+/* Estilos de botones generales con aspecto más moderno */
 .btn {
-    padding: 1rem 2.5rem;
-    font-size: 1.1rem;
-    font-weight: 600;
+    padding: 1.2rem 2.5rem;
+    font-size: 1.2rem;
+    font-weight: 700;
     border: none;
-    border-radius: 8px;
+    border-radius: 10px;
     cursor: pointer;
-    transition: transform 0.2s, opacity 0.2s;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+    transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
 }
 
 .btn:hover {
-    transform: translateY(-2px);
-    opacity: 0.9;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+    opacity: 0.95;
+}
+
+.btn:active {
+    transform: translateY(-1px);
 }
 
 /* Colores específicos */
@@ -62,8 +85,9 @@ h2 {
 }
 
 .btn-secondary {
-    background-color: #4a5568;
+    background-color: #2d3748;
     color: white;
+    margin-top: 1rem;
 }
 
 /* Lógica de visibilidad (ocultar/mostrar) */
@@ -72,7 +96,7 @@ h2 {
 }
 
 .result-area {
-    animation: fadeIn 0.5s ease-in-out;
+    animation: fadeIn 0.4s ease-in-out;
 }
 
 @keyframes fadeIn {
